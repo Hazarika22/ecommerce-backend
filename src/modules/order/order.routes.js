@@ -27,4 +27,8 @@ orderRouter
   orderRouter.get('/all',order.getAllOrders)
 
   orderRouter.get('/hello',order.getHelloWorld)
+
+  orderRouter.get('/hello2',order.getHelloWorld2)
+
+  
 export default orderRouter;

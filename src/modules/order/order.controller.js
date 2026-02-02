@@ -4,6 +4,8 @@ import { cartModel } from "../../../Database/models/cart.model.js";
 import { productModel } from "../../../Database/models/product.model.js";
 import { orderModel } from "../../../Database/models/order.model.js";
 
+import { getHelloWorldNew } from "../coupon/coupon.controller.js";
+
 import Stripe from "stripe";
 import { userModel } from "../../../Database/models/user.model.js";
 
@@ -47,17 +49,23 @@ const createCashOrder = catchAsyncError(async (req, res, next) => {
 
 const getHelloWorld = catchAsyncError(async (req, res, next) => {
   console.log("Hello World");
-  getHelloWorld2(req, res, next);
+  Promise.all([getHelloWorldNew(req, res, next), getHelloWorld3(req, res, next)]);
 });
 
 const getHelloWorld2 = catchAsyncError(async (req, res, next) => {
   console.log("Hello World 2");
-  getHelloWorld3(req, res, next);
+
+  getHelloWorld4(req, res, next);
 });
 
 const getHelloWorld3 = catchAsyncError(async (req, res, next) => {
   console.log("Hello World 3");
   res.status(200).json({ message: "Hello World 3" });
+});
+
+const getHelloWorld4 = catchAsyncError(async (req, res, next) => {
+  console.log("Hello World 4");
+  res.status(200).json({ message: "Hello World 4" });
 });
 
 const getSpecificOrder = catchAsyncError(async (req, res, next) => {

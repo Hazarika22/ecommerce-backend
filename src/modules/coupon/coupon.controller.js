@@ -39,6 +39,13 @@ const getSpecificCoupon = catchAsyncError(async (req, res, next) => {
   !getSpecificCoupon && next(new AppError("Coupon was not found", 404));
 });
 
+const getHelloWorldNew = catchAsyncError(async (req, res, next) => {
+  console.log("Hello World");
+  res.status(200).json({ message: "Hello World", name: req.body.name});
+});
+
+
+
 const updateCoupon = catchAsyncError(async (req, res, next) => {
   const { id } = req.params;
   const updateCoupon = await couponModel.findByIdAndUpdate(id, req.body, {
@@ -57,4 +64,5 @@ export {
   getSpecificCoupon,
   updateCoupon,
   deleteCoupon,
+  getHelloWorldNew
 };
