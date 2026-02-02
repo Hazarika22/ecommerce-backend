@@ -184,4 +184,6 @@ export {
   createCheckOutSession,
   createOnlineOrder,
   getHelloWorld,
+  getHelloWorld2,
+  getHelloWorld3,
 };
