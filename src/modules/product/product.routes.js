@@ -33,6 +33,7 @@ productRouter
   .put(
     protectedRoutes,
     allowedTo("admin"),
+    uploadMultipleFiles(arrFields, "products"),
     validate(updateProductValidation),
     product.updateProduct
   )
